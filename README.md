@@ -35,6 +35,19 @@ To enable location lookup, set `GEOCODE_API_KEY` in `.env`. Saved places and man
 
 Use `npm start` to run the same server in production. Set `PORT` in `.env` if port `3001` is already in use.
 
+## Deploy the app with GitHub Pages
+
+GitHub Pages serves only static files. Deploy the Node API separately; the Pages site uses it for chart calculations, AI chat and geocoding.
+
+1. In Render, create a **Blueprint** from this repository. The included `render.yaml` deploys the Node API and restricts browser API access to `https://titankillerlevi.github.io`.
+2. After Render deploys, copy the service's HTTPS origin (for example, `https://astrologypt-api.onrender.com`).
+3. In the GitHub repository, open **Settings → Secrets and variables → Actions → Variables** and add `ASTROLOGY_API_BASE_URL` with that HTTPS origin. Do not include a trailing path or put API keys here.
+4. Open **Settings → Pages** and set the source to **GitHub Actions**.
+5. Push to `main`, or run the **Deploy GitHub Pages** workflow from the **Actions** tab. The Pages site will be published at `https://titankillerlevi.github.io/Astrologypt/`.
+6. To enable AI chat or geocoding, set `AI_API_URL`, `AI_API_KEY`, `AI_MODEL`, and optionally `GEOCODE_API_KEY` in the Render service's environment settings. Never add provider keys to GitHub Pages or frontend code.
+
+The Pages build intentionally fails until `ASTROLOGY_API_BASE_URL` is configured, preventing publication of a frontend that cannot reach its API.
+
 ## Tests
 
 ```powershell

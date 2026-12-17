@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: astrologypt-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: CORS_ORIGIN
+        value: https://titankillerlevi.github.io

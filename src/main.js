@@ -8,17 +8,17 @@ function App() {
   React.useEffect(() => {
     let active = true;
 
-    fetch('/api/health')
+    fetch(window.astrologyApiUrl('/api/health'))
       .then(async response => {
         if (!response.ok) throw new Error('Backend is unavailable.');
         return response.json();
       })
       .then(data => {
         if (!active) return;
-        setServiceStatus(data.aiConfigured ? 'Backend ready · AI configured' : 'Backend ready · add your AI settings to .env');
+        setServiceStatus(data.aiConfigured ? 'Backend ready · AI configured' : 'Backend ready · configure AI on the API host');
       })
       .catch(() => {
-        if (active) setServiceStatus('Backend unavailable · start the app with npm run dev');
+        if (active) setServiceStatus('Backend unavailable · check the configured API URL');
       });
 
     return () => {
@@ -36,12 +36,12 @@ function App() {
         )
       ),
       h('span', { className: 'service-status', role: 'status' }, serviceStatus),
-      h('a', { href: '/horary_with_ai_chatbot.html', target: '_blank', rel: 'noreferrer' }, 'Open standalone')
+      h('a', { href: './horary_with_ai_chatbot.html', target: '_blank', rel: 'noreferrer' }, 'Open standalone')
     ),
     h('iframe', {
       className: 'planner-frame',
       title: 'Vedic Astrology Planner',
-      src: '/horary_with_ai_chatbot.html'
+      src: './horary_with_ai_chatbot.html'
     })
   );
 }

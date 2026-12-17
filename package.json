@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
+    "build:pages": "node scripts/build-pages.js",
     "test": "node test/astro-engine.test.js"
   },
   "dependencies": {

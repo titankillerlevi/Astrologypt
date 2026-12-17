@@ -12,8 +12,22 @@ const aiApiUrl = process.env.AI_API_URL?.trim();
 const aiApiKey = process.env.AI_API_KEY?.trim();
 const aiModel = process.env.AI_MODEL?.trim();
 const geocodeApiKey = process.env.GEOCODE_API_KEY?.trim();
+const allowedOrigins = new Set(
+  (process.env.CORS_ORIGIN || '').split(',').map(origin => origin.trim()).filter(Boolean)
+);
 
 app.disable('x-powered-by');
+app.use((req, res, next) => {
+  const origin = req.get('Origin');
+  if (origin && allowedOrigins.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  return next();
+});
 app.use(express.json({ limit: '512kb' }));
 
 app.get('/api/health', (req, res) => {

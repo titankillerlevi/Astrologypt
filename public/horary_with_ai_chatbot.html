@@ -528,6 +528,7 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Noto Sans 
 
     </main>
 
+    <script src="./api-config.js"></script>
     <script type="module">
         import SwissEph from 'https://cdn.jsdelivr.net/gh/prolaxu/swisseph-wasm@v0.1.0/src/swisseph.js';
         
@@ -554,7 +555,7 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Noto Sans 
                 button.disabled = true;
                 button.textContent = "Finding location...";
 
-                const url = "/api/geocode?q=" + encodeURIComponent(location) + "&limit=5";
+                const url = window.astrologyApiUrl("/api/geocode?q=" + encodeURIComponent(location) + "&limit=5");
 
                 const response = await fetch(url);
                 if (!response.ok) {
@@ -737,7 +738,7 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Noto Sans 
             
             const [y, mo, d] = ds.split('-').map(Number), [hh, mm] = ts.split(':').map(Number);
             const birthDate = new Date(Date.UTC(y, mo - 1, d, hh, mm) - offset * 3600000);
-            const response = await fetch('/api/calculate', {
+            const response = await fetch(window.astrologyApiUrl('/api/calculate'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -1736,7 +1737,7 @@ function vaMatchBirthInput(person) {
   return { person, name: get('name') || (person === 'boy' ? 'Boy' : 'Girl'), date, time, lat, lon, offset, birthDate };
 }
 async function vaCalculateMatchChart(input) {
-  const response = await fetch('/api/calculate', {
+  const response = await fetch(window.astrologyApiUrl('/api/calculate'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -1870,7 +1871,7 @@ function vaRenderMatchResults(boy,girl){
 async function vaMatchGeocode(person){
   const loc=document.getElementById(`match-${person}-location`).value.trim();
   if(!loc)throw new Error('Enter a birth location first.');
-  const response=await fetch('/api/geocode?q='+encodeURIComponent(loc)+'&limit=1');
+  const response=await fetch(window.astrologyApiUrl('/api/geocode?q='+encodeURIComponent(loc)+'&limit=1'));
   if(!response.ok)throw new Error('Geocoding API error: '+response.status);
   const data=await response.json();if(!data.length)throw new Error('Location not found.');
   document.getElementById(`match-${person}-lat`).value=Number(data[0].lat).toFixed(6);
@@ -1999,7 +2000,7 @@ function vaHoraryRenderSignTable(sign) {
 }
 async function vaHoraryGeocode(){
  const place=document.getElementById('horary-place').value.trim();if(!place)throw new Error('Enter a place.');
- const r=await fetch('/api/geocode?q='+encodeURIComponent(place)+'&limit=1');
+ const r=await fetch(window.astrologyApiUrl('/api/geocode?q='+encodeURIComponent(place)+'&limit=1'));
  if(!r.ok)throw new Error('Geocoding API error: '+r.status);
  const data=await r.json();if(!data.length)throw new Error('Place not found.');
  document.getElementById('horary-lat').value=Number(data[0].lat).toFixed(6);
@@ -3498,7 +3499,7 @@ function setupPredictions() {
    Calls your own backend. Never place an AI provider API key in this HTML.
 */
 (function setupAstrologyAI(){
-  const API_URL = '/api/astrology-chat'; // Change if your backend uses another URL.
+  const API_URL = window.astrologyApiUrl('/api/astrology-chat');
   const form = document.getElementById('astro-ai-form');
   if (!form) return;
   const messages = document.getElementById('astro-ai-messages');
