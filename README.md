@@ -1,4 +1,4 @@
-# Vedic Astrology Planner
+# Astrologypt: Vedic Astrology Planner
 
 This project adds a React entry point and a Node.js/Express API to the existing astrology planner. The planner is preserved in `public/horary_with_ai_chatbot.html`; the React page hosts it so its current charts and reports continue to work.
 
